@@ -55,7 +55,7 @@ int main() {
                     dist[v] = dist[u] + graph[u][v];
     }
     
-    // Print result
+    // Print result 
     cout << "\nVertex\tDistance\n";
     for(int i = 0; i < V; i++)
         cout << i << "\t" << dist[i] << endl;
