@@ -1,9 +1,12 @@
 #include<iostream>
-#include<string>
+// #include<string>
 using namespace std;
 
 string enc(string text, int key)
 {
+    if(key <= 1){
+        return text;
+    }
    string rail[20];
    bool down = false;
    int row = 0;

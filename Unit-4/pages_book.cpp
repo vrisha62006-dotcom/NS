@@ -1,66 +1,50 @@
-#include<iostream>
-#include<sstream>
-#include<set>
-#include<string>
-
+#include <iostream>
+#include <string>
 using namespace std;
 
-class Permission{
+class Permission {
     string bookId;
-    set<int> allowedPages;
+    int pages[10];   // store up to 10 allowed pages
+    int pageCount;   // how many pages are allowed
 
-    public:
-    //Constructor: parse "Book Id : page1, page 2,...";
-    Permission(const string& permissionStr){
-        size_t pos = permissionStr.find(':');
-        if(pos==string :: npos)
-        {
-            cerr << "Invalid permission format!\n";
-            return;
-        }
-
-        bookId = permissionStr.substr(0,pos);
-        string pagesStr = permissionStr.substr(pos+1);
-
-        stringstream ss(pagesStr);
-        string page;
-        while(getline(ss,page,',')){
-            allowedPages.insert(stoi(page));
+public:
+    // Constructor to read data
+    Permission(string id, int p[], int count) {
+        bookId = id;
+        pageCount = count;
+        for (int i = 0; i < count; i++) {
+            pages[i] = p[i];
         }
     }
 
-    string getBookId()
-    {
+    string getBookId() {
         return bookId;
     }
 
-    bool hasAccess(int page) const{
-        return allowedPages.count(page)>0;
+    bool hasAccess(int page) {
+        for (int i = 0; i < pageCount; i++) {
+            if (pages[i] == page)
+                return true;   // found the page
+        }
+        return false;          // not found
     }
-
 };
 
-int main()
-{
-    //Example permission string
-    Permission perm("BOOK123:1,2,3,5,7");
+int main() {
+    // Example: BOOK123 has access to pages 1, 2, 3, 5, and 7
+    int allowedPages[] = {1, 2, 3, 55, 7};
+    Permission perm("BOOK123", allowedPages, 5);
 
-    cout<<"Book ID : "<<perm.getBookId()<<endl;
+    cout << "Book ID: " << perm.getBookId() << endl;
 
     int page;
+    cout << "Enter page number to check access: ";
+    cin >> page;
 
-    cout<<"Enter page number to check access : ";
-    cin>>page;
-
-    if(perm.hasAccess(page))
-    {
-        cout<<"Access granted to page "<<page<<endl;
-    }
+    if (perm.hasAccess(page))
+        cout << "Access granted to page " << page << endl;
     else
-    {
-        cout<<"Access denied to page "<<page<<endl;
-    }
-
+        cout << "Access denied to page " << page << endl;
 
     return 0;
 }
