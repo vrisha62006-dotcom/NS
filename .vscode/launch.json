@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/vrisha/Library/CloudStorage/OneDrive-daiict.ac.in/Vrisha/Vrisha/GLS/Sem-5/Network Security/Practical/Practice/CRC",
+      "program": "/Users/vrisha/Library/CloudStorage/OneDrive-daiict.ac.in/Vrisha/Vrisha/GLS/Sem-5/Network Security/Practical/Practice/CRC/build/Debug/outDebug"
+    }
+  ]
+}

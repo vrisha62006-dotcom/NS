@@ -7,6 +7,7 @@ int main()
     int keylen = key.length();
     string divisor = data + string(keylen-1, '0');
     string rem = divisor.substr(0,keylen);
+    // cout<<"Rem : "<<rem<<endl;
 
     for(int i=keylen; i<=divisor.length(); i++)
     {

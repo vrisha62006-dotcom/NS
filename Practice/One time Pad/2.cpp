@@ -5,6 +5,8 @@ void enc(string pt, string key)
 {
     int j=0;
     string cipher="";
+// pt = "Hello" key = "abc"
+    // 5        3
     for(int i=key.length(); i<pt.length(); i++)
     {
         key += key[j%key.length()];
